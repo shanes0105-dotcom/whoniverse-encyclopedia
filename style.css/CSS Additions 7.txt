@@ -1,0 +1,25 @@
+.chat-box {
+  background-color: #1b263b;
+  padding: 15px;
+  border-radius: 8px;
+  margin-top: 20px;
+  max-height: 400px;
+  overflow-y: auto;
+}
+
+.chat-entry {
+  margin-bottom: 15px;
+  padding: 10px;
+  background-color: #415a77;
+  border-radius: 6px;
+}
+
+.chat-entry.user {
+  background-color: #00b4d8;
+  text-align: right;
+}
+
+.chat-entry.doctor {
+  background-color: #778da9;
+  text-align: left;
+}

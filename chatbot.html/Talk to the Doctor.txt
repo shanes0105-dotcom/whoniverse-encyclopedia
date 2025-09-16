@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Talk to the Doctor</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header>
+    <h1>Talk to the Doctor</h1>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="doctors.html">The Doctors</a>
+      <a href="companions.html">Companions</a>
+      <a href="monsters.html">Monsters</a>
+      <a href="episodes.html">Episodes</a>
+      <a href="gallery.html">Fan Gallery</a>
+      <a href="lore.html">Lore Generator</a>
+      <a href="companion.html">Talk to a Companion</a>
+    </nav>
+  </header>
+
+  <main>
+    <section>
+      <label for="doctorSelect">Choose Your Doctor:</label>
+      <select id="doctorSelect">
+        <option value="tenth">Tenth Doctor</option>
+        <option value="eleventh">Eleventh Doctor</option>
+        <option value="twelfth">Twelfth Doctor</option>
+        <option value="fifteenth">Fifteenth Doctor</option>
+      </select><br /><br />
+
+      <input type="text" id="userQuestion" placeholder="Ask your question..." />
+      <button onclick="respondToDoctor()">💬 Ask</button>
+      <button onclick="startVoiceInput()">🎤 Speak</button>
+
+      <div id="chatLog" class="chat-box"></div>
+    </section>
+  </main>
+
+  <footer>
+    <p>&copy; 2025 Whoniverse Encyclopedia</p>
+  </footer>
+
+  <script>
+    let voices = [];
+
+    function speak(text, rate = 1, pitch = 1, voiceLang = "en-GB") {
+      const utterance = new SpeechSynthesisUtterance(text);
+      utterance.rate = rate;
+      utterance.pitch = pitch;
+      utterance.lang = voiceLang;
+      speechSynthesis.speak(utterance);
+    }
+
+    function respondToDoctor() {
+      const doctor = document.getElementById("doctorSelect").value;
+      const question = document.getElementById("userQuestion").value;
+      const lowerQ = question.toLowerCase();
+      let response = "";
+
+      if (doctor === "tenth") {
+        response = lowerQ.includes("tardis") ? "The TARDIS—Time And Relative Dimension In Space. She's not just a machine, she's home. Allons-y!" :
+                   lowerQ.includes("daleks") ? "Daleks. Nasty lot. Genocidal pepper pots with a superiority complex." :
+                   "I'm the Doctor. I fix things. What else do you need to know?";
+      }
+      else if (doctor === "eleventh") {
+        response = lowerQ.includes("river song") ? "Spoilers! River Song is... complicated. Brilliant. Dangerous. And very, very married to me." :
+                   lowerQ.includes("bow tie") ? "Bow ties are cool. So are fezzes. And Stetsons." :
+                   "Hello! I'm the Doctor. Basically... run.";
+      }
+      else if (doctor === "twelfth") {
+        response = lowerQ.includes("clara") ? "Clara Oswald. The Impossible Girl. She taught me how to be kind again." :
+                   lowerQ.includes("sonic screwdriver") ? "It's not a magic wand. It's a tool. And no, it doesn't do wood." :
+                   "I'm the Doctor. I save people. Sometimes grumpily.";
+      }
+      else if (doctor === "fifteenth") {
+        response = lowerQ.includes("ruby") ? "Ruby Sunday—clever, curious, and full of surprises." :
+                   lowerQ.includes("regeneration") ? "Regeneration is messy. But it’s also a chance. A new face, a new adventure." :
+                   "I’m the Doctor. New face, same promise: never cruel, never cowardly.";
+      }
+
+      const chatLog = document.getElementById("chatLog");
+      const userEntry = document.createElement("div");
+      userEntry.className = "chat-entry user";
+      userEntry.textContent = question;
+      chatLog.appendChild(userEntry);
+
+      const doctorEntry = document.createElement("div");
+      doctorEntry.className = "chat-entry doctor";
+      doctorEntry.textContent = response;
+      chatLog.appendChild(doctorEntry);
+
+      speak(response);
+    }
+
+    function startVoiceInput() {
+      const recognition = new (window.SpeechRecognition || window.webkitSpeechRecognition)();
+      recognition.lang = "en-GB";
+      recognition.interimResults = false;
+      recognition.maxAlternatives = 1;
+
+      recognition.start();
+
+      recognition.onresult = function(event) {
+        const spokenText = event.results[0][0].transcript;
+        document.getElementById("userQuestion").value = spokenText;
+        respondToDoctor();
+      };
+
+      recognition.onerror = function(event) {
+        alert("Voice input error: " + event.error);
+      };
+    }
+  </script>
+</body>
+</html>

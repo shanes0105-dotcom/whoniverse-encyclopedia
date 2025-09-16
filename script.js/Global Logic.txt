@@ -1,0 +1,42 @@
+// Quote Generator
+const quotes = [
+  '"We’re all stories in the end. Just make it a good one, eh?" – The Eleventh Doctor',
+  '"Do what I do. Hold tight and pretend it’s a plan!" – The Eleventh Doctor',
+  '"The universe is big. It’s vast and complicated and ridiculous." – The Eleventh Doctor',
+  '"I am and always will be the optimist. The hoper of far-flung hopes and the dreamer of improbable dreams." – The Eleventh Doctor',
+  '"You want weapons? We’re in a library! Books! The best weapons in the world!" – The Tenth Doctor'
+];
+
+document.getElementById("quote").textContent = quotes[Math.floor(Math.random() * quotes.length)];
+
+// Search Autocomplete
+const entries = [
+  "First Doctor", "Fourth Doctor", "Eleventh Doctor",
+  "Rose Tyler", "Donna Noble", "Daleks", "Cybermen",
+  "Blink", "The Day of the Doctor", "Gallifrey", "TARDIS"
+];
+
+const searchBar = document.getElementById("searchBar");
+const suggestions = document.getElementById("suggestions");
+
+searchBar.addEventListener("input", () => {
+  const input = searchBar.value.toLowerCase();
+  suggestions.innerHTML = "";
+  if (input.length > 0) {
+    const matches = entries.filter(item => item.toLowerCase().includes(input));
+    matches.forEach(match => {
+      const li = document.createElement("li");
+      li.textContent = match;
+      suggestions.appendChild(li);
+    });
+  }
+});
+
+// Voice Playback
+function speak(text, rate = 1, pitch = 1, voiceLang = "en-GB") {
+  const utterance = new SpeechSynthesisUtterance(text);
+  utterance.rate = rate;
+  utterance.pitch = pitch;
+  utterance.lang = voiceLang;
+  speechSynthesis.speak(utterance);
+}

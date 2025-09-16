@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>The Doctors</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header>
+    <h1>The Doctors</h1>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="companions.html">Companions</a>
+      <a href="monsters.html">Monsters</a>
+      <a href="episodes.html">Episodes</a>
+      <a href="gallery.html">Fan Gallery</a>
+      <a href="lore.html">Lore Generator</a>
+      <a href="chatbot.html">Talk to the Doctor</a>
+      <a href="companion.html">Talk to a Companion</a>
+    </nav>
+  </header>
+
+  <main>
+    <section>
+      <h2>Regeneration Timeline</h2>
+      <div class="timeline">
+        <div class="regeneration">1st</div>
+        <div class="regeneration">2nd</div>
+        <div class="regeneration">3rd</div>
+        <div class="regeneration">4th</div>
+        <div class="regeneration">5th</div>
+        <div class="regeneration">6th</div>
+        <div class="regeneration">7th</div>
+        <div class="regeneration">8th</div>
+        <div class="regeneration">War</div>
+        <div class="regeneration">9th</div>
+        <div class="regeneration">10th</div>
+        <div class="regeneration">11th</div>
+        <div class="regeneration">12th</div>
+        <div class="regeneration">13th</div>
+        <div class="regeneration">14th</div>
+        <div class="regeneration">15th</div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Featured Doctors</h2>
+
+      <div class="doctor-profile">
+        <h3>Fourth Doctor</h3>
+        <p id="doc4">Portrayed by Tom Baker (1974–1981). Eccentric, unpredictable, and iconic for his long scarf and booming voice.</p>
+        <button onclick="speak(document.getElementById('doc4').textContent)">🔊 Hear Bio</button>
+      </div>
+
+      <div class="doctor-profile">
+        <h3>Tenth Doctor</h3>
+        <p id="doc10">Portrayed by David Tennant (2005–2010). Charismatic, emotional, and known for his catchphrase: “Allons-y!”</p>
+        <button onclick="speak(document.getElementById('doc10').textContent)">🔊 Hear Bio</button>
+      </div>
+
+      <div class="doctor-profile">
+        <h3>Fifteenth Doctor</h3>
+        <p id="doc15">Portrayed by Ncuti Gatwa (2023–). Energetic, stylish, and full of curiosity. A fresh face with timeless wisdom.</p>
+        <button onclick="speak(document.getElementById('doc15').textContent)">🔊 Hear Bio</button>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>&copy; 2025 Whoniverse Encyclopedia</p>
+  </footer>
+</body>
+</html>

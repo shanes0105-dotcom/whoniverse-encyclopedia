@@ -1,0 +1,15 @@
+.calendar {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 20px;
+}
+
+.calendar th, .calendar td {
+  border: 1px solid #e0e1dd;
+  padding: 10px;
+  text-align: left;
+}
+
+.calendar th {
+  background-color: #1b263b;
+}

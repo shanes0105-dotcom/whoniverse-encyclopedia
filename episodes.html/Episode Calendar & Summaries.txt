@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Episodes</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header>
+    <h1>Doctor Who Episodes</h1>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="doctors.html">The Doctors</a>
+      <a href="companions.html">Companions</a>
+      <a href="monsters.html">Monsters</a>
+      <a href="gallery.html">Fan Gallery</a>
+      <a href="lore.html">Lore Generator</a>
+      <a href="chatbot.html">Talk to the Doctor</a>
+      <a href="companion.html">Talk to a Companion</a>
+    </nav>
+  </header>
+
+  <main>
+    <section>
+      <h2>Episode Calendar</h2>
+      <table class="calendar">
+        <tr>
+          <th>Date</th>
+          <th>Episode</th>
+          <th>Doctor</th>
+          <th>Summary</th>
+          <th>🔊</th>
+        </tr>
+        <tr>
+          <td>23 Nov 1963</td>
+          <td>An Unearthly Child</td>
+          <td>First Doctor</td>
+          <td id="ep1">The Doctor and Susan are discovered by two schoolteachers, leading to the first journey in the TARDIS.</td>
+          <td><button onclick="speak(document.getElementById('ep1').textContent)">▶️</button></td>
+        </tr>
+        <tr>
+          <td>23 Nov 2013</td>
+          <td>The Day of the Doctor</td>
+          <td>Eleventh, Tenth & War Doctor</td>
+          <td id="ep2">Three Doctors unite to save Gallifrey and rewrite the fate of the Time War.</td>
+          <td><button onclick="speak(document.getElementById('ep2').textContent)">▶️</button></td>
+        </tr>
+        <tr>
+          <td>25 Dec 2023</td>
+          <td>The Church on Ruby Road</td>
+          <td>Fifteenth Doctor</td>
+          <td id="ep3">A mysterious girl named Ruby crosses paths with the Doctor during a festive adventure filled with goblins and secrets.</td>
+          <td><button onclick="speak(document.getElementById('ep3').textContent)">▶️</button></td>
+        </tr>
+      </table>
+    </section>
+  </main>
+
+  <footer>
+    <p>&copy; 2025 Whoniverse Encyclopedia</p>
+  </footer>
+</body>
+</html>

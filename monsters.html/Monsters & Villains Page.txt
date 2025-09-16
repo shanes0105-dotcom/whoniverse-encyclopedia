@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Monsters & Villains</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header>
+    <h1>Monsters & Villains</h1>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="doctors.html">The Doctors</a>
+      <a href="companions.html">Companions</a>
+      <a href="episodes.html">Episodes</a>
+      <a href="gallery.html">Fan Gallery</a>
+      <a href="lore.html">Lore Generator</a>
+      <a href="chatbot.html">Talk to the Doctor</a>
+      <a href="companion.html">Talk to a Companion</a>
+    </nav>
+  </header>
+
+  <main>
+    <section>
+      <h2>Iconic Enemies</h2>
+
+      <div class="monster-profile">
+        <h3>Daleks</h3>
+        <p id="daleks">Genocidal mutants encased in armored shells. Their battle cry “Exterminate!” echoes across time and space.</p>
+        <button onclick="speak(document.getElementById('daleks').textContent)">🔊 Hear Bio</button>
+      </div>
+
+      <div class="monster-profile">
+        <h3>Cybermen</h3>
+        <p id="cybermen">Once human, now emotionless machines. Their goal: upgrade all life into cold, logical perfection.</p>
+        <button onclick="speak(document.getElementById('cybermen').textContent)">🔊 Hear Bio</button>
+      </div>
+
+      <div class="monster-profile">
+        <h3>Weeping Angels</h3>
+        <p id="angels">Quantum-locked predators that move only when unobserved. “Don’t blink. Blink and you’re dead.”</p>
+        <button onclick="speak(document.getElementById('angels').textContent)">🔊 Hear Bio</button>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>&copy; 2025 Whoniverse Encyclopedia</p>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,23 @@
+.timeline {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 10px;
+}
+
+.regeneration {
+  background-color: #778da9;
+  padding: 10px 15px;
+  border-radius: 5px;
+  font-weight: bold;
+  transition: transform 0.2s;
+}
+
+.regeneration:hover {
+  background-color: #00b4d8;
+  transform: scale(1.1);
+}
+
+.doctor-profile {
+  margin-bottom: 25px;
+}

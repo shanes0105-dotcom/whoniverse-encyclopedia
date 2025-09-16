@@ -1,0 +1,7 @@
+.lore-box {
+  background-color: #415a77;
+  padding: 20px;
+  margin-top: 15px;
+  border-radius: 8px;
+  font-style: italic;
+}

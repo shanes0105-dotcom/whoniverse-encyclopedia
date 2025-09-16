@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Talk to a Companion</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header>
+    <h1>Talk to a Companion</h1>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="doctors.html">The Doctors</a>
+      <a href="companions.html">Companions</a>
+      <a href="monsters.html">Monsters</a>
+      <a href="episodes.html">Episodes</a>
+      <a href="gallery.html">Fan Gallery</a>
+      <a href="lore.html">Lore Generator</a>
+      <a href="chatbot.html">Talk to the Doctor</a>
+    </nav>
+  </header>
+
+  <main>
+    <section>
+      <label for="companionSelect">Choose Your Companion:</label>
+      <select id="companionSelect">
+        <option value="rose">Rose Tyler</option>
+        <option value="donna">Donna Noble</option>
+        <option value="clara">Clara Oswald</option>
+      </select><br /><br />
+
+      <input type="text" id="companionQuestion" placeholder="Say something to your companion..." />
+      <button onclick="respondToCompanion()">💬 Chat</button>
+      <button onclick="startCompanionVoice()">🎤 Speak</button>
+
+      <div id="companionChatLog" class="chat-box"></div>
+    </section>
+  </main>
+
+  <footer>
+    <p>&copy; 2025 Whoniverse Encyclopedia</p>
+  </footer>
+
+  <script>
+    function respondToCompanion() {
+      const companion = document.getElementById("companionSelect").value;
+      const question = document.getElementById("companionQuestion").value;
+      const lowerQ = question.toLowerCase();
+      let response = "";
+
+      if (companion === "rose") {
+        response = lowerQ.includes("doctor") ? "He’s brilliant, yeah? Bit mad, but I wouldn’t trade him for anything." :
+                   lowerQ.includes("daleks") ? "Ugh, those metal freaks. We’ve had a few run-ins. Not fun." :
+                   "I’m Rose. Just a shop girl who got swept up in something amazing.";
+      }
+      else if (companion === "donna") {
+        response = lowerQ.includes("doctor") ? "Oi! He’s not the boss of me. But yeah, he’s alright. Bit alien." :
+                   lowerQ.includes("space") ? "Been there, done that, got zapped by a giant wasp. Space is mental." :
+                   "I’m Donna Noble. Best temp in Chiswick. And don’t you forget it.";
+      }
+      else if (companion === "clara") {
+        response = lowerQ.includes("time travel") ? "It’s not just about where you go—it’s who you become along the way." :
+                   lowerQ.includes("danger") ? "Danger’s part of the job. But I’ve learned to face it with a smile." :
+                   "I’m Clara Oswald. The Impossible Girl. And I ask a lot of questions.";
+      }
+
+      const chatLog = document.getElementById("companionChatLog");
+      const userEntry = document.createElement("div");
+      userEntry.className = "chat-entry user";
+      userEntry.textContent = question;
+      chatLog.appendChild(userEntry);
+
+      const companionEntry = document.createElement("div");
+      companionEntry.className = "chat-entry doctor";
+      companionEntry.textContent = response;
+      chatLog.appendChild(companionEntry);
+
+      speak(response);
+    }
+
+    function startCompanionVoice() {
+      const recognition = new (window.SpeechRecognition || window.webkitSpeechRecognition)();
+      recognition.lang = "en-GB";
+      recognition.interimResults = false;
+      recognition.maxAlternatives = 1;
+
+      recognition.start();
+
+      recognition.onresult = function(event) {
+        const spokenText = event.results[0][0].transcript;
+        document.getElementById("companionQuestion").value = spokenText;
+        respondToCompanion();
+      };
+
+      recognition.onerror = function(event) {
+        alert("Voice input error: " + event.error);
+      };
+    }
+
+    function speak(text, rate = 1, pitch = 1, voiceLang = "en-GB") {
+      const utterance = new SpeechSynthesisUtterance(text);
+      utterance.rate = rate;
+      utterance.pitch = pitch;
+      utterance.lang = voiceLang;
+      speechSynthesis.speak(utterance);
+    }
+  </script>
+</body>
+</html>

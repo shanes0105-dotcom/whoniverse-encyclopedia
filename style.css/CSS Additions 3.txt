@@ -1,0 +1,3 @@
+.monster-profile {
+  margin-bottom: 25px;
+}

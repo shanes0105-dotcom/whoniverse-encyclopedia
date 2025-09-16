@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Companions</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header>
+    <h1>Companions of the Doctor</h1>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="doctors.html">The Doctors</a>
+      <a href="monsters.html">Monsters</a>
+      <a href="episodes.html">Episodes</a>
+      <a href="gallery.html">Fan Gallery</a>
+      <a href="lore.html">Lore Generator</a>
+      <a href="chatbot.html">Talk to the Doctor</a>
+      <a href="companion.html">Talk to a Companion</a>
+    </nav>
+  </header>
+
+  <main>
+    <section>
+      <h2>Featured Companions</h2>
+
+      <div class="companion-profile">
+        <h3>Rose Tyler</h3>
+        <p id="roseBio">Rose was the first companion of the revived series, traveling with the Ninth and Tenth Doctors. Brave, loyal, and full of heart.</p>
+        <button onclick="speak(document.getElementById('roseBio').textContent)">🔊 Hear Bio</button>
+      </div>
+
+      <div class="companion-profile">
+        <h3>Donna Noble</h3>
+        <p id="donnaBio">Donna was a temp from Chiswick who became one of the most beloved companions of the Tenth Doctor. Fierce, funny, unforgettable.</p>
+        <button onclick="speak(document.getElementById('donnaBio').textContent)">🔊 Hear Bio</button>
+      </div>
+
+      <div class="companion-profile">
+        <h3>Clara Oswald</h3>
+        <p id="claraBio">Clara traveled with the Eleventh and Twelfth Doctors. Known as the Impossible Girl, she was clever, curious, and deeply courageous.</p>
+        <button onclick="speak(document.getElementById('claraBio').textContent)">🔊 Hear Bio</button>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>&copy; 2025 Whoniverse Encyclopedia</p>
+  </footer>
+</body>
+</html>

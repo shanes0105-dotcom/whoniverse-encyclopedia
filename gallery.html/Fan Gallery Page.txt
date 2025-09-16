@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Fan Gallery</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header>
+    <h1>Whoniverse Fan Gallery</h1>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="doctors.html">The Doctors</a>
+      <a href="companions.html">Companions</a>
+      <a href="monsters.html">Monsters</a>
+      <a href="episodes.html">Episodes</a>
+      <a href="lore.html">Lore Generator</a>
+      <a href="chatbot.html">Talk to the Doctor</a>
+      <a href="companion.html">Talk to a Companion</a>
+    </nav>
+  </header>
+
+  <main>
+    <section>
+      <h2>Featured Submissions</h2>
+      <div class="gallery">
+        <div class="gallery-item">
+          <img src="https://via.placeholder.com/300x200" alt="Gallifreyan Calligraphy" />
+          <p>Gallifreyan name art by @TimeLordInk</p>
+        </div>
+        <div class="gallery-item">
+          <img src="https://via.placeholder.com/300x200" alt="TARDIS Cosplay" />
+          <p>TARDIS cosplay by @BlueBoxQueen</p>
+        </div>
+        <div class="gallery-item">
+          <img src="https://via.placeholder.com/300x200" alt="Dalek Painting" />
+          <p>Dalek watercolor by @ExterminateArt</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>&copy; 2025 Whoniverse Encyclopedia</p>
+  </footer>
+</body>
+</html>

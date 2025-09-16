@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Lore Generator</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header>
+    <h1>Whoniverse Lore Generator</h1>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="doctors.html">The Doctors</a>
+      <a href="companions.html">Companions</a>
+      <a href="monsters.html">Monsters</a>
+      <a href="episodes.html">Episodes</a>
+      <a href="gallery.html">Fan Gallery</a>
+      <a href="chatbot.html">Talk to the Doctor</a>
+      <a href="companion.html">Talk to a Companion</a>
+    </nav>
+  </header>
+
+  <main>
+    <section>
+      <h2>Generate Whovian Lore</h2>
+      <button onclick="generateLore()">🔮 Generate Lore</button>
+      <div id="loreOutput" class="lore-box"></div>
+      <button onclick="speak(document.getElementById('loreOutput').textContent)">🔊 Read Aloud</button>
+    </section>
+  </main>
+
+  <footer>
+    <p>&copy; 2025 Whoniverse Encyclopedia</p>
+  </footer>
+
+  <script>
+    const loreEntries = [
+      {
+        name: "The Whispering Void",
+        category: "Myth",
+        description: "A sentient rift in time said to whisper forgotten truths to those who dare listen.",
+        origin: "First mentioned in the Scrolls of Karn."
+      },
+      {
+        name: "Zarnak'thul",
+        category: "Species",
+        description: "Eight-eyed telepaths from the frozen moons of Virellia. Known for their ability to rewrite memories.",
+        origin: "Encountered by the Seventh Doctor during the Ice Wars."
+      },
+      {
+        name: "Chrono Spires",
+        category: "Planet",
+        description: "A crystalline world where time flows in reverse. Travelers must speak backward to survive.",
+        origin: "Mapped by River Song using forbidden coordinates."
+      },
+      {
+        name: "The Echo Protocol",
+        category: "Myth",
+        description: "A Time Lord failsafe that activates when the Matrix is corrupted. Said to summon past regenerations.",
+        origin: "Rumored to be hidden beneath the Panopticon."
+      },
+      {
+        name: "Threxians",
+        category: "Species",
+        description: "Bioluminescent beings who communicate through harmonic vibrations. Peaceful, but fiercely protective of their nebula.",
+        origin: "Allied with UNIT during the Nebula Accord."
+      }
+    ];
+
+    function generateLore() {
+      const lore = loreEntries[Math.floor(Math.random() * loreEntries.length)];
+      document.getElementById("loreOutput").innerHTML = `
+        <strong>${lore.name}</strong> <br />
+        <em>Category:</em> ${lore.category} <br />
+        <p>${lore.description}</p>
+        <small><em>Origin:</em> ${lore.origin}</small>
+      `;
+    }
+
+    function speak(text, rate = 1, pitch = 1, voiceLang = "en-GB") {
+      const utterance = new SpeechSynthesisUtterance(text);
+      utterance.rate = rate;
+      utterance.pitch = pitch;
+      utterance.lang = voiceLang;
+      speechSynthesis.speak(utterance);
+    }
+  </script>
+</body>
+</html>
